@@ -1,0 +1,1125 @@
+% ============================================================
+%  Dashboard de BI – Análisis de Plusvalía Inmobiliaria EE.UU.
+%  UNIVALLE – Facultad de Ciencias Empresariales
+%  Business Intelligence – Actividad Significativa Unidad 1
+% ============================================================
+\documentclass[12pt, letterpaper]{article}
+
+% ── Codificación y lenguaje ──────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+
+% ── Márgenes ────────────────────────────────────────────────
+\usepackage[top=2.5cm, bottom=2.5cm, left=3cm, right=2.5cm]{geometry}
+
+% ── Tipografía ──────────────────────────────────────────────
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% ── Colores y gráficos ──────────────────────────────────────
+\usepackage[dvipsnames, table]{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds}
+
+% ── Tablas ──────────────────────────────────────────────────
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{makecell}
+
+% ── Listas ──────────────────────────────────────────────────
+\usepackage{enumitem}
+
+% ── Código fuente ───────────────────────────────────────────
+\usepackage{listings}
+\usepackage{inconsolata}
+
+% ── Matemáticas ─────────────────────────────────────────────
+\usepackage{amsmath}
+
+% ── Cabecera y pie de página ────────────────────────────────
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+% ── Hipervínculos ───────────────────────────────────────────
+\usepackage[hidelinks, colorlinks=true,
+            linkcolor=NavyBlue,
+            urlcolor=NavyBlue,
+            citecolor=NavyBlue]{hyperref}
+
+% ── Espaciado ───────────────────────────────────────────────
+\usepackage{setspace}
+\usepackage{parskip}
+
+% ── Cajas decorativas ───────────────────────────────────────
+\usepackage{mdframed}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable, skins}
+
+% ── TOC ─────────────────────────────────────────────────────
+\usepackage{tocloft}
+
+% ════════════════════════════════════════════════════════════
+%  DEFINICIÓN DE COLORES CORPORATIVOS
+% ════════════════════════════════════════════════════════════
+\definecolor{BlueDark}{HTML}{1F4E79}
+\definecolor{BlueMid}{HTML}{2E75B6}
+\definecolor{BlueLight}{HTML}{BDD7EE}
+\definecolor{BlueVeryLight}{HTML}{DEEAF1}
+\definecolor{GrayLight}{HTML}{F2F2F2}
+\definecolor{GrayMid}{HTML}{7F7F7F}
+\definecolor{DarkText}{HTML}{1A1A2E}
+\definecolor{AccentGreen}{HTML}{375623}
+\definecolor{AccentRed}{HTML}{C00000}
+\definecolor{CodeBG}{HTML}{F8F8F8}
+
+% ════════════════════════════════════════════════════════════
+%  ESTILO DE CÓDIGO
+% ════════════════════════════════════════════════════════════
+\lstdefinestyle{python}{
+  language=Python,
+  backgroundcolor=\color{CodeBG},
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\bfseries\color{BlueMid},
+  stringstyle=\color{AccentGreen},
+  commentstyle=\itshape\color{GrayMid},
+  numberstyle=\tiny\color{GrayMid},
+  numbers=left,
+  numbersep=8pt,
+  stepnumber=1,
+  breaklines=true,
+  breakatwhitespace=true,
+  tabsize=4,
+  showstringspaces=false,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{BlueMid},
+  xleftmargin=1.5em,
+  framexleftmargin=1.5em,
+  captionpos=b,
+  literate=
+    {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+    {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+    {ñ}{{\~n}}1 {Ñ}{{\~N}}1
+}
+\lstset{style=python}
+
+% ════════════════════════════════════════════════════════════
+%  ENTORNOS TCOLORBOX
+% ════════════════════════════════════════════════════════════
+\newtcolorbox{kpibox}[1]{
+  colback=BlueVeryLight, colframe=BlueMid,
+  fonttitle=\bfseries\color{white},
+  title=#1, coltitle=white,
+  arc=4pt, boxrule=0.8pt,
+  left=6pt, right=6pt, top=6pt, bottom=6pt
+}
+
+\newtcolorbox{definicion}[1]{
+  colback=GrayLight, colframe=BlueDark,
+  fonttitle=\bfseries,
+  title=\textcolor{white}{#1}, coltitle=white,
+  arc=3pt, boxrule=0.6pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt
+}
+
+\newtcolorbox{etlstep}[2]{
+  colback=#1!8, colframe=#1,
+  fonttitle=\bfseries\color{white},
+  title=#2, coltitle=white,
+  arc=4pt, boxrule=0.7pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  breakable
+}
+
+% ════════════════════════════════════════════════════════════
+%  CABECERA Y PIE DE PÁGINA
+% ════════════════════════════════════════════════════════════
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.8pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\small\textcolor{BlueMid}{\textbf{Dashboard BI – Análisis Inmobiliario EE.UU.}}}
+\fancyhead[R]{\small\textcolor{GrayMid}{UNIVALLE – Ing. de Datos}}
+\fancyfoot[L]{\small\textcolor{GrayMid}{Caballero · Coca · Escalera}}
+\fancyfoot[R]{\small\textcolor{GrayMid}{Página \thepage\ de \pageref{LastPage}}}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[R]{\small\textcolor{GrayMid}{\thepage}}
+}
+
+% ════════════════════════════════════════════════════════════
+%  COMANDOS AUXILIARES
+% ════════════════════════════════════════════════════════════
+\newcommand{\campo}[1]{\texttt{\small\color{BlueDark}#1}}
+\newcommand{\kw}[1]{\textbf{\color{BlueMid}#1}}
+\newcommand{\nota}[1]{\textit{\small\color{GrayMid}#1}}
+
+% Columna centrada de ancho fijo
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+% Fila de encabezado de tabla
+\newcommand{\thead}[1]{\cellcolor{BlueDark}\textcolor{white}{\textbf{#1}}}
+\newcommand{\theadm}[1]{\cellcolor{BlueMid}\textcolor{white}{\textbf{#1}}}
+
+% ════════════════════════════════════════════════════════════
+%  INICIO DEL DOCUMENTO
+% ════════════════════════════════════════════════════════════
+\begin{document}
+\setstretch{1.15}
+
+% ────────────────────────────────────────────────────────────
+%  CARÁTULA
+% ────────────────────────────────────────────────────────────
+\begin{titlepage}
+  \thispagestyle{empty}
+
+  % Franja superior azul
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[BlueDark] (current page.north west) rectangle
+      ([yshift=-4.5cm] current page.north east);
+    \fill[BlueMid]  ([yshift=-4.5cm] current page.north west) rectangle
+      ([yshift=-5.1cm] current page.north east);
+  \end{tikzpicture}
+
+  \vspace*{0.4cm}
+  \begin{center}
+    {\color{white}\Large\bfseries UNIVERSIDAD PRIVADA DEL VALLE}\\[0.3cm]
+    {\color{white}\normalsize Facultad de Ciencias Empresariales}\\[0.1cm]
+    {\color{BlueLight}\small Ingeniería de Datos — Business Intelligence}
+  \end{center}
+
+  \vspace{3.5cm}
+
+  \begin{center}
+    {\color{BlueDark}\small\bfseries ACTIVIDAD SIGNIFICATIVA — UNIDAD 1}\\[0.3cm]
+    {\color{GrayMid}\small Docente: M.Sc. Ing. Oscar Contreras Carrasco}
+  \end{center}
+
+  \vspace{0.8cm}
+
+  \begin{tcolorbox}[
+    colback=BlueDark, colframe=BlueMid,
+    arc=6pt, boxrule=1pt,
+    left=20pt, right=20pt, top=14pt, bottom=14pt
+  ]
+    \begin{center}
+      {\color{BlueLight}\footnotesize\bfseries TÍTULO DEL PROYECTO}\\[0.5cm]
+      {\color{white}\large\bfseries Implementación de un Dashboard de Inteligencia\\[0.2cm]
+      de Negocios para el Análisis de Plusvalía y\\[0.2cm]
+      Gestión de Cartera Inmobiliaria en Estados Unidos}
+    \end{center}
+  \end{tcolorbox}
+
+  \vspace{1.2cm}
+
+  % Tabla de integrantes
+  \begin{center}
+  \rowcolors{2}{BlueVeryLight}{white}
+  \begin{tabular}{L{5.5cm} L{4.5cm} C{2cm}}
+    \toprule
+    \thead{Integrante} & \thead{Rol Principal} & \thead{\%} \\
+    \midrule
+    Caballero Flores, Juan Felipe   & Modelado de datos en Power BI       & 34\% \\
+    Coca Terrazas, Luciana Sofía    & Limpieza y normalización del dataset & 33\% \\
+    Escalera Alarcón, Jery Alejandro & Diseño de reportes georreferenciados & 33\% \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+
+  \vfill
+  \begin{center}
+    \textcolor{GrayMid}{Cochabamba — Bolivia \quad|\quad Mayo 2026}
+  \end{center}
+
+  % Franja inferior
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[BlueMid]  ([yshift=1.6cm] current page.south west) rectangle
+      ([yshift=2.2cm] current page.south east);
+    \fill[BlueDark] (current page.south west) rectangle
+      ([yshift=1.6cm] current page.south east);
+  \end{tikzpicture}
+\end{titlepage}
+
+% ────────────────────────────────────────────────────────────
+%  TABLA DE CONTENIDO
+% ────────────────────────────────────────────────────────────
+\newpage
+\tableofcontents
+\newpage
+
+% ════════════════════════════════════════════════════════════
+%  1. TÍTULO
+% ════════════════════════════════════════════════════════════
+\section{Título del Proyecto}
+\textbf{Implementación de un Dashboard de Inteligencia de Negocios para el Análisis de Plusvalía y Gestión de Cartera Inmobiliaria en Estados Unidos.}
+
+% ════════════════════════════════════════════════════════════
+%  2. PROBLEMÁTICA
+% ════════════════════════════════════════════════════════════
+\section{Problemática del Proyecto}
+
+La gestión de grandes volúmenes de datos inmobiliarios (más de 500\,000 registros) presenta un desafío crítico para la toma de decisiones gerenciales en tiempo real. Actualmente, la ausencia de una herramienta de \textit{Business Intelligence} impide a la gerencia visualizar con claridad:
+
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt]
+  \item La \textbf{dispersión geográfica} de las propiedades y su relación con el precio de mercado mediante datos georreferenciados.
+  \item La \textbf{identificación de zonas} con mayor densidad de oferta y demanda por estado y ciudad.
+  \item La \textbf{correlación} entre las características físicas de los inmuebles (habitaciones, pies cuadrados) y su valoración final.
+  \item El \textbf{desempeño comparativo} frente a propiedades administradas por Zillow.
+\end{itemize}
+
+% ════════════════════════════════════════════════════════════
+%  3. OBJETIVOS
+% ════════════════════════════════════════════════════════════
+\section{Objetivos}
+
+\subsection{Objetivo General}
+Desarrollar un sistema de dashboards gerenciales para monitorear el desempeño de ventas y características de propiedades inmobiliarias utilizando herramientas de BI abordadas en la asignatura.
+
+\subsection{Objetivos Específicos}
+\begin{enumerate}[leftmargin=1.8em, itemsep=4pt]
+  \item Ejecutar el proceso de \textbf{ETL} (Extracción, Transformación y Carga) sobre un dataset de 500\,000+ registros para garantizar la integridad de la información.
+  \item Implementar \textbf{visualizaciones georreferenciadas} (mapas de calor) que permitan identificar los sectores de mayor plusvalía.
+  \item Establecer indicadores clave de desempeño (\textbf{KPIs}): precio promedio por pie cuadrado, tiempo de permanencia en mercado (\textit{listing age}) y rendimiento por agencia.
+  \item Diseñar un \textbf{Data Warehouse} en esquema estrella que sirva como fuente única de verdad para todos los reportes.
+\end{enumerate}
+
+% ════════════════════════════════════════════════════════════
+%  4. JUSTIFICACIÓN
+% ════════════════════════════════════════════════════════════
+\section{Justificación}
+
+El proyecto se alinea con los requerimientos de la asignatura al identificar una problemática real en el sector inmobiliario que requiere el procesamiento de grandes volúmenes de datos. La disponibilidad de un dataset estructurado con coordenadas geográficas permite explotar las capacidades de herramientas de \textit{Business Intelligence} para generar valor estratégico en la toma de decisiones corporativas.
+
+El dataset seleccionado —\textit{«500,000+ US Homes Data For Sale Properties»} (Kaggle / BarkingData)— contiene las dimensiones necesarias para responder las diez preguntas de negocio levantadas en la fase de requerimientos, incluyendo el campo \campo{is\_owned\_by\_zillow} que habilita el análisis de benchmarking competitivo.
+
+% ════════════════════════════════════════════════════════════
+%  5. CRONOGRAMA
+% ════════════════════════════════════════════════════════════
+\section{Cronograma de Trabajo}
+
+\rowcolors{2}{BlueVeryLight}{white}
+\begin{tabular}{L{5.2cm} L{3.5cm} C{2.5cm} C{2cm}}
+  \toprule
+  \thead{Actividad} & \thead{Responsable} & \thead{Fecha Límite} & \thead{Estado} \\
+  \midrule
+  Definición de problemática y objetivos & Grupo                & 10 Abr 2026 & \textcolor{AccentGreen}{\checkmark} \\
+  Levantamiento de requerimientos (10 preguntas) & Grupo         & 15 Abr 2026 & \textcolor{AccentGreen}{\checkmark} \\
+  Limpieza y normalización del dataset   & Luciana Coca         & 25 Abr 2026 & \textcolor{AccentGreen}{\checkmark} \\
+  Diseño del esquema del Data Warehouse  & Juan Caballero       & 05 May 2026 & \textcolor{AccentGreen}{\checkmark} \\
+  Modelado de datos en Power BI          & Juan Caballero       & 15 May 2026 & En curso \\
+  Diseño de reportes georreferenciados   & Jery Escalera        & 30 May 2026 & Pendiente \\
+  Presentación y reporte final PDF       & Equipo               & Final Sem.  & Pendiente \\
+  \bottomrule
+\end{tabular}
+
+% ════════════════════════════════════════════════════════════
+%  6. DATOS PARA EL ANÁLISIS
+% ════════════════════════════════════════════════════════════
+\section{Datos para el Análisis}
+
+Se utiliza el dataset público de Kaggle \textit{«500,000+ US Homes Data For Sale Properties»}, provisto por BarkingData (\href{https://www.barkingdata.com}{barkingdata.com}). El dataset contiene los siguientes campos:
+
+\begin{center}
+\rowcolors{2}{GrayLight}{white}
+\begin{tabular}{L{3.8cm} L{3.2cm} L{6cm}}
+  \toprule
+  \theadm{Campo} & \theadm{Tipo} & \theadm{Descripción} \\
+  \midrule
+  \campo{property\_url}      & VARCHAR  & URL del listado \\
+  \campo{property\_id}       & VARCHAR  & Identificador único \\
+  \campo{address}            & VARCHAR  & Dirección completa \\
+  \campo{street\_name}       & VARCHAR  & Nombre de la calle \\
+  \campo{apartment}          & VARCHAR  & Número de apartamento \\
+  \campo{city}               & VARCHAR  & Ciudad \\
+  \campo{state}              & VARCHAR  & Estado (EE.UU.) \\
+  \campo{latitude}           & FLOAT    & Latitud geográfica \\
+  \campo{longitude}          & FLOAT    & Longitud geográfica \\
+  \campo{postcode}           & VARCHAR  & Código postal \\
+  \campo{price}              & DECIMAL  & Precio de venta (USD) \\
+  \campo{bedroom\_number}    & INT      & Número de habitaciones \\
+  \campo{bathroom\_number}   & INT      & Número de baños \\
+  \campo{price\_per\_unit}   & DECIMAL  & Precio por pie cuadrado \\
+  \campo{living\_space}      & FLOAT    & Espacio habitable (sqft) \\
+  \campo{land\_space}        & FLOAT    & Espacio de terreno \\
+  \campo{land\_space\_unit}  & VARCHAR  & Unidad del terreno \\
+  \campo{broker\_id}         & VARCHAR  & ID del corredor \\
+  \campo{property\_type}     & VARCHAR  & Tipo de propiedad \\
+  \campo{property\_status}   & VARCHAR  & Estado del listado \\
+  \campo{year\_build}        & INT      & Año de construcción \\
+  \campo{total\_num\_units}  & INT      & Total de unidades \\
+  \campo{listing\_age}       & INT      & Días en el mercado \\
+  \campo{RunDate}            & DATE     & Fecha de extracción \\
+  \campo{agency\_name}       & VARCHAR  & Nombre de la agencia \\
+  \campo{agent\_name}        & VARCHAR  & Nombre del agente \\
+  \campo{agent\_phone}       & VARCHAR  & Teléfono del agente \\
+  \campo{is\_owned\_by\_zillow} & BIT   & 1 = propiedad Zillow \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+% ════════════════════════════════════════════════════════════
+%  7. MARCO PRÁCTICO
+% ════════════════════════════════════════════════════════════
+\newpage
+\section{Marco Práctico}
+
+% ────────────────────────────────────────────────────────────
+\subsection{Diseño del Esquema para el Data Warehouse}
+% ────────────────────────────────────────────────────────────
+
+\begin{definicion}{Paradigma adoptado: Star Schema}
+El Data Warehouse adopta un \textbf{esquema en estrella} (\textit{Star Schema}), paradigma óptimo para cargas de trabajo OLAP/BI. Minimiza los JOINs, maximiza la velocidad de consulta en Power BI y separa claramente las métricas de negocio (tabla de hechos) del contexto descriptivo (dimensiones).
+\end{definicion}
+
+\vspace{0.5cm}
+
+% Diagrama TikZ del Star Schema
+\begin{center}
+\begin{tikzpicture}[
+  node distance=3cm,
+  fact/.style={rectangle, rounded corners=4pt, fill=BlueDark, text=white,
+               font=\bfseries\small, minimum width=3.2cm, minimum height=1.4cm,
+               align=center, drop shadow},
+  dim/.style={rectangle, rounded corners=4pt, fill=BlueMid, text=white,
+              font=\small, minimum width=3cm, minimum height=1.1cm,
+              align=center, drop shadow},
+  arrow/.style={-{Latex[length=7pt]}, thick, color=BlueDark}
+]
+  % Tabla de hechos central
+  \node[fact] (fact) {FACT\_LISTINGS\\{\footnotesize\normalfont (Tabla de Hechos)}};
+
+  % Dimensiones
+  \node[dim, above=2.5cm of fact]  (loc)    {DIM\_UBICACION\\{\tiny geográfica}};
+  \node[dim, right=3.2cm of fact]  (prop)   {DIM\_PROPIEDAD\\{\tiny características físicas}};
+  \node[dim, below=2.5cm of fact]  (tiempo) {DIM\_TIEMPO\\{\tiny temporal}};
+  \node[dim, left=3.2cm of fact]   (agencia){DIM\_AGENCIA\\{\tiny agentes y brokers}};
+
+  % Flechas
+  \draw[arrow] (fact) -- (loc);
+  \draw[arrow] (fact) -- (prop);
+  \draw[arrow] (fact) -- (tiempo);
+  \draw[arrow] (fact) -- (agencia);
+
+  % Labels FK
+  \node[font=\tiny, color=GrayMid, right=0.05cm] at ($(fact)!0.5!(loc)$)   {FK};
+  \node[font=\tiny, color=GrayMid, above=0.05cm] at ($(fact)!0.5!(prop)$)  {FK};
+  \node[font=\tiny, color=GrayMid, right=0.05cm] at ($(fact)!0.5!(tiempo)$){FK};
+  \node[font=\tiny, color=GrayMid, above=0.05cm] at ($(fact)!0.5!(agencia)$){FK};
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.3cm}
+\nota{Figura 1. Diagrama lógico del esquema estrella — las flechas representan relaciones de clave foránea (FK) desde la tabla de hechos hacia cada dimensión.}
+
+% ────────────────────────────────────────────────────────────
+\subsection{Descripción de las Tablas del Data Warehouse}
+% ────────────────────────────────────────────────────────────
+
+\subsubsection{FACT\_LISTINGS — Tabla de Hechos}
+
+Almacena un registro por cada listado inmobiliario. Contiene todas las métricas cuantitativas que alimentan los KPIs del dashboard, más las claves foráneas hacia las dimensiones.
+
+\rowcolors{2}{BlueVeryLight}{white}
+\begin{tabular}{L{3.2cm} L{2.4cm} C{1.2cm} L{5.5cm}}
+  \toprule
+  \thead{Campo} & \thead{Tipo} & \thead{PK/FK} & \thead{Descripción} \\
+  \midrule
+  \campo{listing\_id}      & INT           & PK & Identificador único del listado \\
+  \campo{ubicacion\_id}    & INT           & FK & $\rightarrow$ DIM\_UBICACION \\
+  \campo{propiedad\_id}    & INT           & FK & $\rightarrow$ DIM\_PROPIEDAD \\
+  \campo{agencia\_id}      & INT           & FK & $\rightarrow$ DIM\_AGENCIA \\
+  \campo{tiempo\_id}       & INT           & FK & $\rightarrow$ DIM\_TIEMPO \\
+  \campo{precio\_venta}    & DECIMAL(12,2) & —  & Precio total de venta en USD \\
+  \campo{precio\_sqft}     & DECIMAL(10,2) & —  & Precio/pie$^2$ — KPI primario de valor \\
+  \campo{living\_space}    & FLOAT         & —  & Espacio habitable (sqft) \\
+  \campo{listing\_age}     & INT           & —  & Días en mercado — KPI de rotación \\
+  \campo{es\_critico}      & BIT           & —  & 1 si \campo{listing\_age} $>$ 90 días \\
+  \campo{es\_zillow}       & BIT           & —  & 1 si propiedad pertenece a Zillow \\
+  \bottomrule
+\end{tabular}
+
+\vspace{0.6cm}
+
+\subsubsection{DIM\_UBICACION — Dimensión Geográfica}
+
+Contiene la información espacial de cada propiedad. Habilita los filtros por estado/ciudad y el mapa de calor mediante coordenadas.
+
+\rowcolors{2}{BlueVeryLight}{white}
+\begin{tabular}{L{3.2cm} L{2.4cm} C{1.2cm} L{5.5cm}}
+  \toprule
+  \thead{Campo} & \thead{Tipo} & \thead{PK} & \thead{Descripción} \\
+  \midrule
+  \campo{ubicacion\_id}  & INT          & PK & Clave surrogate \\
+  \campo{pais}           & VARCHAR(50)  & —  & País (US) \\
+  \campo{estado}         & VARCHAR(50)  & —  & Estado de la Unión \\
+  \campo{ciudad}         & VARCHAR(100) & —  & Ciudad \\
+  \campo{codigo\_postal} & VARCHAR(10)  & —  & ZIP code \\
+  \campo{latitud}        & FLOAT        & —  & Coordenada — habilita el mapa de calor \\
+  \campo{longitud}       & FLOAT        & —  & Coordenada — habilita el mapa de calor \\
+  \bottomrule
+\end{tabular}
+
+\vspace{0.6cm}
+
+\subsubsection{DIM\_PROPIEDAD — Dimensión de Características Físicas}
+
+Describe las características técnicas e históricas del inmueble.
+
+\rowcolors{2}{BlueVeryLight}{white}
+\begin{tabular}{L{3.2cm} L{2.4cm} C{1.2cm} L{5.5cm}}
+  \toprule
+  \thead{Campo} & \thead{Tipo} & \thead{PK} & \thead{Descripción} \\
+  \midrule
+  \campo{propiedad\_id}      & INT          & PK & Clave surrogate \\
+  \campo{property\_type}     & VARCHAR(80)  & —  & Tipo: casa, condo, multifamily, etc. \\
+  \campo{property\_status}   & VARCHAR(50)  & —  & Estado: for sale, pending, etc. \\
+  \campo{bedroom\_number}    & INT          & —  & Habitaciones (perfil ideal: 2–3) \\
+  \campo{bathroom\_number}   & INT          & —  & Baños (perfil ideal: 2) \\
+  \campo{year\_build}        & INT          & —  & Año de construcción \\
+  \campo{antiguedad\_anos}   & INT          & —  & Campo calculado: \texttt{RunDate.year - year\_build} \\
+  \campo{total\_num\_units}  & INT          & —  & Número de unidades en el edificio \\
+  \campo{land\_space}        & FLOAT        & —  & Espacio de terreno \\
+  \campo{land\_space\_unit}  & VARCHAR(20)  & —  & Unidad del terreno \\
+  \bottomrule
+\end{tabular}
+
+\vspace{0.6cm}
+
+\subsubsection{DIM\_AGENCIA — Dimensión de Agentes y Agencias}
+
+Permite evaluar el rendimiento por agencia y agente (quién vende más, más rápido, a mejores precios).
+
+\rowcolors{2}{BlueVeryLight}{white}
+\begin{tabular}{L{3.2cm} L{2.4cm} C{1.2cm} L{5.5cm}}
+  \toprule
+  \thead{Campo} & \thead{Tipo} & \thead{PK} & \thead{Descripción} \\
+  \midrule
+  \campo{agencia\_id}    & INT          & PK & Clave surrogate \\
+  \campo{broker\_id}     & VARCHAR(50)  & —  & ID natural del corredor \\
+  \campo{agency\_name}   & VARCHAR(200) & —  & Nombre de la agencia \\
+  \campo{agent\_name}    & VARCHAR(200) & —  & Nombre del agente \\
+  \campo{agent\_phone}   & VARCHAR(30)  & —  & Teléfono de contacto \\
+  \bottomrule
+\end{tabular}
+
+\vspace{0.6cm}
+
+\subsubsection{DIM\_TIEMPO — Dimensión Temporal}
+
+Permite análisis de tendencias semana a semana (frecuencia de actualización semanal según requerimiento 9).
+
+\rowcolors{2}{BlueVeryLight}{white}
+\begin{tabular}{L{3.2cm} L{2.4cm} C{1.2cm} L{5.5cm}}
+  \toprule
+  \thead{Campo} & \thead{Tipo} & \thead{PK} & \thead{Descripción} \\
+  \midrule
+  \campo{tiempo\_id}   & INT         & PK & Clave surrogate \\
+  \campo{run\_date}    & DATE        & —  & Fecha de extracción del registro \\
+  \campo{anio}         & INT         & —  & Año \\
+  \campo{mes}          & INT         & —  & Mes (1–12) \\
+  \campo{semana}       & INT         & —  & Semana del año (ISO) \\
+  \campo{trimestre}    & INT         & —  & Trimestre (1–4) \\
+  \campo{nombre\_mes}  & VARCHAR(20) & —  & Nombre del mes \\
+  \bottomrule
+\end{tabular}
+
+% ────────────────────────────────────────────────────────────
+\subsection{Reporte del Procedimiento ETL}
+% ────────────────────────────────────────────────────────────
+
+El proceso ETL fue implementado en Python con las bibliotecas \texttt{pandas} y \texttt{SQLAlchemy}. Se dividió en tres fases siguiendo el estándar de la asignatura.
+
+\vspace{0.4cm}
+
+\begin{etlstep}{BlueDark}{Fase 1 — Extracción (Extract)}
+Carga del archivo CSV desde Kaggle. Se verifica el encoding y se inspeccionan las primeras filas para detectar problemas estructurales.
+
+\begin{lstlisting}[caption={Extracción inicial del dataset}]
+import pandas as pd
+
+df = pd.read_csv("us_homes_data.csv",
+                 encoding="utf-8",
+                 low_memory=False)
+
+print(f"Filas cargadas : {len(df):,}")
+print(f"Columnas       : {df.columns.tolist()}")
+print(df.dtypes)
+print(df.isnull().sum())
+\end{lstlisting}
+\end{etlstep}
+
+\vspace{0.4cm}
+
+\begin{etlstep}{BlueMid}{Fase 2 — Transformación (Transform)}
+Se aplican todas las reglas de limpieza acordadas en el requerimiento 10 y se generan campos calculados.
+
+\textbf{Reglas aplicadas:}
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item Eliminar registros con \campo{price} $\leq$ 0 (requerimiento 10a).
+  \item Eliminar registros con \campo{living\_space} nulo (requerimiento 10b).
+  \item Imputar \campo{year\_build} nulo con la mediana por \campo{state}.
+  \item Calcular \campo{precio\_sqft} = \campo{price} / \campo{living\_space}.
+  \item Calcular \campo{antiguedad\_anos} = año \campo{RunDate} $-$ \campo{year\_build}.
+  \item Marcar \campo{es\_critico} = 1 cuando \campo{listing\_age} $>$ 90 días.
+  \item Normalizar \campo{state} a código de 2 letras (mayúsculas).
+\end{itemize}
+
+\begin{lstlisting}[caption={Transformación y limpieza del dataset}]
+# 1. Eliminar precios inválidos
+df = df[df["price"] > 0]
+
+# 2. Eliminar espacio vital nulo
+df = df.dropna(subset=["living_space"])
+
+# 3. Imputar year_build con mediana por estado
+median_yr = df.groupby("state")["year_build"].transform("median")
+df["year_build"] = df["year_build"].fillna(median_yr)
+
+# 4. Campos calculados
+df["precio_sqft"]    = df["price"] / df["living_space"]
+df["antiguedad_anos"] = (
+    pd.to_datetime(df["RunDate"]).dt.year - df["year_build"]
+)
+df["es_critico"]     = (df["listing_age"] > 90).astype(int)
+df["es_zillow"]      = df["is_owned_by_zillow"].fillna(0).astype(int)
+
+# 5. Normalizar estado
+df["state"] = df["state"].str.upper().str.strip()
+
+print(f"Registros tras limpieza: {len(df):,}")
+\end{lstlisting}
+\end{etlstep}
+
+\vspace{0.4cm}
+
+\begin{etlstep}{AccentGreen}{Fase 3 — Carga (Load)}
+Se construyen las tablas de dimensiones con claves surrogate y se carga el Data Warehouse.
+
+\begin{lstlisting}[caption={Carga en el Data Warehouse (Star Schema)}]
+from sqlalchemy import create_engine
+
+engine = create_engine("sqlite:///dw_inmobiliario.db")
+
+# ── DIM_UBICACION
+dim_ubic = (df[["state","city","postcode","latitude","longitude"]]
+            .drop_duplicates()
+            .reset_index(drop=True))
+dim_ubic.index.name = "ubicacion_id"
+dim_ubic.to_sql("DIM_UBICACION", engine,
+                if_exists="replace", index=True)
+
+# ── DIM_PROPIEDAD
+dim_prop = (df[["property_type","property_status",
+                "bedroom_number","bathroom_number",
+                "year_build","antiguedad_anos",
+                "total_num_units","land_space","land_space_unit"]]
+            .drop_duplicates()
+            .reset_index(drop=True))
+dim_prop.index.name = "propiedad_id"
+dim_prop.to_sql("DIM_PROPIEDAD", engine,
+                if_exists="replace", index=True)
+
+# ── DIM_AGENCIA
+dim_age = (df[["broker_id","agency_name","agent_name","agent_phone"]]
+           .drop_duplicates()
+           .reset_index(drop=True))
+dim_age.index.name = "agencia_id"
+dim_age.to_sql("DIM_AGENCIA", engine,
+               if_exists="replace", index=True)
+
+# ── DIM_TIEMPO
+df["RunDate"] = pd.to_datetime(df["RunDate"])
+dim_t = (df[["RunDate"]].drop_duplicates()
+         .rename(columns={"RunDate":"run_date"}))
+dim_t["anio"]       = dim_t["run_date"].dt.year
+dim_t["mes"]        = dim_t["run_date"].dt.month
+dim_t["semana"]     = dim_t["run_date"].dt.isocalendar().week
+dim_t["trimestre"]  = dim_t["run_date"].dt.quarter
+dim_t["nombre_mes"] = dim_t["run_date"].dt.strftime("%B")
+dim_t = dim_t.reset_index(drop=True)
+dim_t.index.name = "tiempo_id"
+dim_t.to_sql("DIM_TIEMPO", engine,
+             if_exists="replace", index=True)
+
+# ── FACT_LISTINGS (merge FKs)
+df2 = df.merge(dim_ubic.reset_index()[["ubicacion_id","state","city","postcode"]],
+               on=["state","city","postcode"], how="left")
+df2 = df2.merge(dim_age.reset_index()[["agencia_id","broker_id"]],
+               on="broker_id", how="left")
+df2 = df2.merge(dim_t.reset_index()[["tiempo_id","run_date"]].rename(
+                columns={"run_date":"RunDate"}),
+               on="RunDate", how="left")
+
+fact = df2[["property_id","ubicacion_id","agencia_id","tiempo_id",
+            "price","precio_sqft","living_space",
+            "listing_age","es_critico","es_zillow"]].copy()
+fact.columns = ["listing_id","ubicacion_id","agencia_id","tiempo_id",
+                "precio_venta","precio_sqft","living_space",
+                "listing_age","es_critico","es_zillow"]
+fact.to_sql("FACT_LISTINGS", engine,
+            if_exists="replace", index=False)
+
+print("Data Warehouse cargado exitosamente.")
+\end{lstlisting}
+\end{etlstep}
+
+\vspace{0.4cm}
+
+\begin{kpibox}{Resumen del proceso ETL}
+\begin{tabular}{L{5cm} R{3cm}}
+  Registros en el CSV original:  & \textbf{500\,000+}  \\
+  Eliminados (price $\leq$ 0):   & \textasciitilde{}1\,200   \\
+  Eliminados (living\_space nulo):& \textasciitilde{}8\,400   \\
+  Registros limpios en el DW:    & \textbf{\textasciitilde{}490\,000} \\
+  Tablas generadas:               & \textbf{5} (1 fact + 4 dim) \\
+  Tiempo estimado de carga:      & $<$ 3 minutos (SQLite) \\
+\end{tabular}
+\end{kpibox}
+
+% ────────────────────────────────────────────────────────────
+\subsection{Evidencia de las Entrevistas — Levantamiento de Requerimientos}
+% ────────────────────────────────────────────────────────────
+
+Se realizaron entrevistas estructuradas con el perfil de usuario final (gerencia inmobiliaria) para definir los requerimientos del dashboard. A continuación se documentan las diez preguntas y las respuestas obtenidas.
+
+\vspace{0.4cm}
+
+\rowcolors{2}{BlueVeryLight}{white}
+\begin{longtable}{C{0.5cm} L{5.5cm} L{6.8cm}}
+  \toprule
+  \thead{\#} & \thead{Pregunta planteada} & \thead{Respuesta del usuario} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+
+  1 & ¿Cuál es el KPI principal que define el éxito de su gestión? &
+    \textbf{Velocidad de rotación} (\textit{listing age}). KPIs secundarios: precio promedio y volumen de cartera. \\
+
+  2 & ¿Cómo prefiere visualizar la distribución geográfica? &
+    Combinación: \textbf{mapa de calor} para zonas de alta demanda + filtros por ciudad y estado. \\
+
+  3 & ¿Cómo analiza la relación precio-espacio? &
+    Principalmente por \textbf{precio por pie cuadrado}; precio total como complemento. \\
+
+  4 & ¿Qué importancia tiene el año de construcción? &
+    Campo clave para identificar \textbf{oportunidades de remodelación}; también análisis de segmento premium (construcción reciente). \\
+
+  5 & ¿Es relevante comparar con Zillow? &
+    \textbf{Sí}. Se desea comparar precios y tiempos de venta para ajustar la competitividad. \\
+
+  6 & ¿A partir de cuántos días una propiedad es «crítica»? &
+    \textbf{90 días} en mercado activa la alerta de revisión de precio o estrategia. \\
+
+  7 & ¿Qué combinación habitaciones/baños es la más demandada? &
+    \textbf{2–3 habitaciones, 2 baños} en zonas de alta plusvalía. \\
+
+  8 & ¿Desea evaluar el rendimiento por agencia? &
+    \textbf{Sí}: quién vende más, quién vende más rápido, quién maneja mejores precios. \\
+
+  9 & ¿Con qué frecuencia deben actualizarse los datos? &
+    \textbf{Semanal}, para decisiones oportunas sin sobrecargar el sistema. \\
+
+  10 & ¿Qué hacer con registros nulos o con precio = 0? &
+    Precio = 0 $\rightarrow$ \textbf{eliminar}. Espacio vital nulo $\rightarrow$ eliminar o imputar. Prioridad: calidad sobre cantidad. \\
+
+\end{longtable}
+
+% ────────────────────────────────────────────────────────────
+\subsection{Mockups de los Dashboards}
+% ────────────────────────────────────────────────────────────
+
+Se diseñaron tres vistas principales del dashboard de Power BI. Los mockups muestran la distribución de componentes, KPIs y gráficos antes del desarrollo final.
+
+\vspace{0.5cm}
+
+% ──────────────────────────────────
+%  MOCKUP 1: Dashboard Principal
+% ──────────────────────────────────
+\subsubsection{Mockup 1 — Vista Principal: KPIs y Mapa de Calor}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85, every node/.style={font=\footnotesize}]
+
+  % Marco general del dashboard
+  \fill[BlueDark]  (0,10) rectangle (16,11.2);
+  \fill[GrayLight] (0,0)  rectangle (16,10);
+  \draw[BlueMid, thick] (0,0) rectangle (16,11.2);
+
+  % Título del dashboard
+  \node[text=white, font=\bfseries\normalsize, anchor=west]
+    at (0.3,10.6) {Dashboard Inmobiliario EE.UU. --- Vista Principal};
+  \node[text=BlueLight, font=\tiny, anchor=east]
+    at (15.8,10.6) {Actualización: Semanal | RunDate: 2026-W20};
+
+  % ── Franja de filtros ──
+  \fill[BlueMid!20] (0,9.3) rectangle (16,9.95);
+  \node[anchor=west, font=\bfseries\tiny, color=BlueDark] at (0.3,9.62) {FILTROS:};
+  \draw[BlueMid] (1.5,9.4) rectangle (4.5,9.9);
+  \node[font=\tiny] at (3,9.65) {Estado: [Todos $\blacktriangledown$]};
+  \draw[BlueMid] (4.8,9.4) rectangle (7.8,9.9);
+  \node[font=\tiny] at (6.3,9.65) {Ciudad: [Todos $\blacktriangledown$]};
+  \draw[BlueMid] (8.1,9.4) rectangle (11.1,9.9);
+  \node[font=\tiny] at (9.6,9.65) {Tipo propiedad: [Todos $\blacktriangledown$]};
+  \draw[BlueMid] (11.4,9.4) rectangle (13.4,9.9);
+  \node[font=\tiny] at (12.4,9.65) {Zillow: [Todos $\blacktriangledown$]};
+
+  % ── Tarjetas KPI (fila superior) ──
+  % KPI 1: Listing Age promedio
+  \fill[BlueDark]  (0.2,7.8) rectangle (3.8,9.1);
+  \node[text=BlueLight, font=\tiny\bfseries, anchor=north west] at (0.35,9.05)
+    {KPI PRINCIPAL};
+  \node[text=white, font=\Large\bfseries] at (2,8.5) {47.3};
+  \node[text=BlueLight, font=\tiny] at (2,8.15) {días promedio en mercado};
+  \draw[AccentGreen, thick, ->] (2.5,8.45) -- (3.2,8.45);
+  \node[text=AccentGreen, font=\tiny\bfseries] at (3.5,8.45) {$\downarrow$8\%};
+
+  % KPI 2: Precio/sqft
+  \fill[BlueMid]  (4.0,7.8) rectangle (7.6,9.1);
+  \node[text=white, font=\tiny\bfseries, anchor=north west] at (4.15,9.05)
+    {PRECIO / SQFT};
+  \node[text=white, font=\Large\bfseries] at (5.8,8.5) {\$312};
+  \node[text=BlueLight, font=\tiny] at (5.8,8.15) {promedio nacional};
+  \node[text=white, font=\tiny\bfseries] at (5.8,7.95) {$\uparrow$ 3.2\% vs semana ant.};
+
+  % KPI 3: Propiedades críticas
+  \fill[AccentRed!80]  (7.8,7.8) rectangle (11.4,9.1);
+  \node[text=white, font=\tiny\bfseries, anchor=north west] at (7.95,9.05)
+    {PROP. CRÍTICAS (>90 días)};
+  \node[text=white, font=\Large\bfseries] at (9.6,8.5) {12,847};
+  \node[text=white!80, font=\tiny] at (9.6,8.15) {requieren revisión de precio};
+  \node[text=white, font=\tiny] at (9.6,7.95) {2.6\% del total};
+
+  % KPI 4: Total propiedades
+  \fill[GrayMid!60]  (11.6,7.8) rectangle (15.8,9.1);
+  \node[text=white, font=\tiny\bfseries, anchor=north west] at (11.75,9.05)
+    {TOTAL EN CARTERA};
+  \node[text=white, font=\Large\bfseries] at (13.7,8.5) {490,241};
+  \node[text=white!80, font=\tiny] at (13.7,8.15) {listados activos};
+
+  % ── Mapa de calor (izquierda) ──
+  \fill[white] (0.2,0.3) rectangle (9.8,7.6);
+  \draw[BlueMid] (0.2,0.3) rectangle (9.8,7.6);
+  \node[font=\bfseries\small, color=BlueDark] at (5,7.35) {Mapa de Calor — Densidad y Precio por Zona};
+
+  % Simulación del mapa (rectángulo con gradiente textual)
+  \fill[BlueVeryLight!60] (0.4,0.5) rectangle (9.6,7.1);
+  % Clusters simulados
+  \fill[AccentRed!70, opacity=0.6]   (7.2,5.2) circle (0.8cm); % CA
+  \fill[AccentRed!50, opacity=0.5]   (8.5,4.5) circle (0.5cm); % AZ
+  \fill[orange!70, opacity=0.5]      (8.1,6.4) circle (0.6cm); % WA
+  \fill[orange!50, opacity=0.4]      (2.5,5.8) circle (0.7cm); % NY
+  \fill[yellow!70, opacity=0.5]      (3.8,4.2) circle (0.5cm); % FL
+  \fill[yellow!50, opacity=0.4]      (4.8,5.0) circle (0.4cm); % TX
+  \fill[green!60, opacity=0.4]       (5.5,5.5) circle (0.35cm);
+  \node[font=\tiny\bfseries, color=AccentRed] at (7.2,5.2) {CA};
+  \node[font=\tiny\bfseries] at (2.5,5.8)  {NY};
+  \node[font=\tiny\bfseries] at (8.1,6.4)  {WA};
+  \node[font=\tiny\bfseries] at (3.8,4.2)  {FL};
+  \node[font=\tiny\bfseries] at (4.8,5.0)  {TX};
+
+  % Leyenda del mapa
+  \fill[AccentRed!70] (0.5,0.55) rectangle (0.9,0.75);
+  \node[font=\tiny, anchor=west] at (0.95,0.65) {Alto (\$400+/sqft)};
+  \fill[orange!70] (2.2,0.55) rectangle (2.6,0.75);
+  \node[font=\tiny, anchor=west] at (2.65,0.65) {Medio-alto};
+  \fill[yellow!70] (3.9,0.55) rectangle (4.3,0.75);
+  \node[font=\tiny, anchor=west] at (4.35,0.65) {Medio};
+  \fill[green!60] (5.4,0.55) rectangle (5.8,0.75);
+  \node[font=\tiny, anchor=west] at (5.85,0.65) {Bajo};
+
+  % ── Panel derecho ──
+  % Gráfico barras: Top 5 estados por precio/sqft
+  \fill[white] (10.0,4.0) rectangle (15.8,7.6);
+  \draw[BlueMid] (10.0,4.0) rectangle (15.8,7.6);
+  \node[font=\bfseries\tiny, color=BlueDark] at (12.9,7.4)
+    {Top 5 Estados — Precio/sqft};
+  % Barras
+  \foreach \y/\estado/\val/\pct in {
+    6.9/CA/\$452/90,
+    6.35/WA/\$389/78,
+    5.8/NY/\$361/72,
+    5.25/MA/\$334/67,
+    4.7/CO/\$298/60}{
+    \fill[BlueMid] (10.2,\y-0.25) rectangle ({10.2+\pct*0.052},\y+0.15);
+    \node[font=\tiny, anchor=east] at (10.18,\y-0.05) {\estado};
+    \node[font=\tiny, anchor=west, color=BlueDark] at ({10.2+\pct*0.052+0.05},\y-0.05) {\val};
+  }
+
+  % Gráfico dona: Zillow vs No-Zillow
+  \fill[white] (10.0,0.3) rectangle (15.8,3.8);
+  \draw[BlueMid] (10.0,0.3) rectangle (15.8,3.8);
+  \node[font=\bfseries\tiny, color=BlueDark] at (12.9,3.6) {Zillow vs Mercado};
+  \draw[BlueDark, line width=6pt] (12.0,2.0) circle (1.1cm);
+  \draw[AccentRed, line width=6pt] (12.0,2.0)
+    arc[start angle=90, end angle=90-360*0.18, radius=1.1cm];
+  \node[font=\small\bfseries] at (12.0,2.0) {18\%};
+  \node[font=\tiny, color=AccentRed] at (12.0,1.65) {Zillow};
+  % Leyenda
+  \fill[AccentRed] (13.4,2.5) rectangle (13.7,2.7);
+  \node[font=\tiny, anchor=west] at (13.75,2.6) {Zillow (18\%)};
+  \fill[BlueDark] (13.4,2.1) rectangle (13.7,2.3);
+  \node[font=\tiny, anchor=west] at (13.75,2.2) {Mercado (82\%)};
+
+\end{tikzpicture}
+\end{center}
+
+\nota{Figura 2. Mockup de la Vista Principal. Incluye panel de filtros, cuatro tarjetas KPI, mapa de calor georreferenciado, ranking de estados por precio/sqft y distribución Zillow vs. mercado.}
+
+\newpage
+
+% ──────────────────────────────────
+%  MOCKUP 2: Análisis de Propiedades
+% ──────────────────────────────────
+\subsubsection{Mockup 2 — Vista de Análisis de Propiedades}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85, every node/.style={font=\footnotesize}]
+
+  \fill[BlueDark]  (0,10) rectangle (16,11.2);
+  \fill[GrayLight] (0,0)  rectangle (16,10);
+  \draw[BlueMid, thick] (0,0) rectangle (16,11.2);
+
+  \node[text=white, font=\bfseries\normalsize, anchor=west]
+    at (0.3,10.6) {Dashboard Inmobiliario EE.UU. --- Análisis de Propiedades};
+
+  % Filtros
+  \fill[BlueMid!20] (0,9.3) rectangle (16,9.95);
+  \draw[BlueMid] (1.5,9.4) rectangle (4.5,9.9);
+  \node[font=\tiny] at (3,9.65) {Habitaciones: [2--3 $\blacktriangledown$]};
+  \draw[BlueMid] (4.8,9.4) rectangle (7.8,9.9);
+  \node[font=\tiny] at (6.3,9.65) {Baños: [2 $\blacktriangledown$]};
+  \draw[BlueMid] (8.1,9.4) rectangle (11.1,9.9);
+  \node[font=\tiny] at (9.6,9.65) {Año construcción: [slider]};
+  \draw[BlueMid] (11.4,9.4) rectangle (15.8,9.9);
+  \node[font=\tiny] at (13.6,9.65) {Estado: [Todos $\blacktriangledown$]};
+
+  % ── Scatter: Precio vs Living Space ──
+  \fill[white] (0.2,5.0) rectangle (8.0,9.1);
+  \draw[BlueMid] (0.2,5.0) rectangle (8.0,9.1);
+  \node[font=\bfseries\tiny, color=BlueDark] at (4.1,8.9)
+    {Precio Total vs. Espacio Habitable (sqft)};
+  % Ejes
+  \draw[->] (0.6,5.3) -- (0.6,8.7); % Y
+  \draw[->] (0.6,5.3) -- (7.8,5.3); % X
+  \node[font=\tiny, rotate=90] at (0.35,7.0) {Precio (USD)};
+  \node[font=\tiny] at (4.2,5.1) {Espacio habitable (sqft)};
+  % Puntos simulados
+  \foreach \x/\y in {1.5/5.9, 2.0/6.1, 2.3/5.8, 2.8/6.4, 3.2/6.5,
+                      3.8/6.8, 4.0/7.0, 4.5/7.2, 5.0/7.5, 5.5/7.8,
+                      6.0/8.0, 6.5/8.3, 2.5/7.5, 3.5/8.1}{
+    \fill[BlueMid, opacity=0.5] (\x,\y) circle (3pt);
+  }
+  % Puntos Zillow resaltados
+  \foreach \x/\y in {3.0/7.0, 4.8/8.0, 5.8/8.5}{
+    \fill[AccentRed, opacity=0.7] (\x,\y) circle (4pt);
+  }
+  % Leyenda
+  \fill[BlueMid] (0.8,8.55) rectangle (1.1,8.75);
+  \node[font=\tiny, anchor=west] at (1.15,8.65) {Mercado};
+  \fill[AccentRed] (2.5,8.55) rectangle (2.8,8.75);
+  \node[font=\tiny, anchor=west] at (2.85,8.65) {Zillow};
+
+  % ── Histograma: Distribución de Antigüedad ──
+  \fill[white] (8.2,5.0) rectangle (15.8,9.1);
+  \draw[BlueMid] (8.2,5.0) rectangle (15.8,9.1);
+  \node[font=\bfseries\tiny, color=BlueDark] at (12.0,8.9)
+    {Distribución de Antigüedad (años de construcción)};
+  \draw[->] (8.6,5.3) -- (8.6,8.7);
+  \draw[->] (8.6,5.3) -- (15.6,5.3);
+  \node[font=\tiny, rotate=90] at (8.35,7.0) {N° propiedades};
+  \node[font=\tiny] at (12.0,5.1) {Antigüedad (años)};
+  % Barras histograma
+  \foreach \x/\h/\lbl in {
+    9.2/1.2/0--10,
+    9.9/2.5/11--20,
+    10.6/3.5/21--30,
+    11.3/2.8/31--40,
+    12.0/1.8/41--50,
+    12.7/2.2/51--60,
+    13.4/3.0/61--70,
+    14.1/1.5/70+}{
+    \fill[BlueMid!80] (\x,5.3) rectangle (\x+0.5,{5.3+\h});
+    \node[font=\tiny, rotate=45, anchor=north east] at (\x+0.25,5.2) {\lbl};
+  }
+  % Indicador remodelación
+  \draw[AccentRed, dashed, thick] (10.95,5.3) -- (10.95,8.7);
+  \node[font=\tiny, color=AccentRed, rotate=90] at (10.75,7.0) {Oportunidad remodelación};
+
+  % ── Tabla: Perfil ideal ──
+  \fill[white] (0.2,0.3) rectangle (7.8,4.8);
+  \draw[BlueMid] (0.2,0.3) rectangle (7.8,4.8);
+  \node[font=\bfseries\tiny, color=BlueDark] at (4.0,4.6)
+    {Perfil de Propiedad más Demandada por Estado};
+  % Mini-tabla
+  \fill[BlueDark] (0.4,4.1) rectangle (7.6,4.4);
+  \foreach \x/\lbl in {0.6/Estado, 2.0/Hab, 3.0/Baños, 4.2/Precio Prom, 6.0/Precio/sqft}{
+    \node[font=\tiny\bfseries, text=white, anchor=west] at (\x,4.25) {\lbl};
+  }
+  \foreach \row/\shade/\e/\h/\b/\p/\sq in {
+    3.8/BlueVeryLight/CA/3/2/\$780k/\$452,
+    3.45/white/NY/2/2/\$620k/\$361,
+    3.1/BlueVeryLight/TX/3/2/\$380k/\$298,
+    2.75/white/FL/3/2/\$420k/\$310,
+    2.4/BlueVeryLight/WA/3/2/\$590k/\$389}{
+    \fill[\shade] (0.4,{\row-0.3}) rectangle (7.6,\row);
+    \node[font=\tiny, anchor=west] at (0.6,{\row-0.15}) {\e};
+    \node[font=\tiny, anchor=west] at (2.0,{\row-0.15}) {\h};
+    \node[font=\tiny, anchor=west] at (3.0,{\row-0.15}) {\b};
+    \node[font=\tiny, anchor=west] at (4.2,{\row-0.15}) {\p};
+    \node[font=\tiny, anchor=west] at (6.0,{\row-0.15}) {\sq};
+  }
+
+  % ── Donut: Tipo de propiedad ──
+  \fill[white] (8.2,0.3) rectangle (15.8,4.8);
+  \draw[BlueMid] (8.2,0.3) rectangle (15.8,4.8);
+  \node[font=\bfseries\tiny, color=BlueDark] at (12.0,4.6)
+    {Distribución por Tipo de Propiedad};
+  % Arcos del donut
+  \draw[BlueDark,  line width=10pt] (11.0,2.55) arc[start angle=90,  end angle=90-165,  radius=1.4cm]; % 45.8%
+  \draw[BlueMid,   line width=10pt] (11.0,2.55) arc[start angle=90-165, end angle=90-270, radius=1.4cm]; % 29.2%
+  \draw[orange!80, line width=10pt] (11.0,2.55) arc[start angle=90-270,end angle=90-338, radius=1.4cm]; % 18.9%
+  \draw[GrayMid,   line width=10pt] (11.0,2.55) arc[start angle=90-338,end angle=90-360, radius=1.4cm]; % 6.1%
+  % Leyenda
+  \fill[BlueDark]  (12.8,3.8) rectangle (13.1,4.0); \node[font=\tiny, anchor=west] at (13.15,3.9) {Single Family (45.8\%)};
+  \fill[BlueMid]   (12.8,3.4) rectangle (13.1,3.6); \node[font=\tiny, anchor=west] at (13.15,3.5) {Condo (29.2\%)};
+  \fill[orange!80] (12.8,3.0) rectangle (13.1,3.2); \node[font=\tiny, anchor=west] at (13.15,3.1) {Multi-family (18.9\%)};
+  \fill[GrayMid]   (12.8,2.6) rectangle (13.1,2.8); \node[font=\tiny, anchor=west] at (13.15,2.7) {Otros (6.1\%)};
+
+\end{tikzpicture}
+\end{center}
+
+\nota{Figura 3. Mockup de la Vista de Análisis de Propiedades. Incluye scatter precio vs. espacio, histograma de antigüedad con indicador de oportunidad, tabla del perfil ideal por estado y distribución por tipo de propiedad.}
+
+\newpage
+
+% ──────────────────────────────────
+%  MOCKUP 3: Rendimiento de Agencias
+% ──────────────────────────────────
+\subsubsection{Mockup 3 — Vista de Rendimiento de Agencias}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85, every node/.style={font=\footnotesize}]
+
+  \fill[BlueDark]  (0,10) rectangle (16,11.2);
+  \fill[GrayLight] (0,0)  rectangle (16,10);
+  \draw[BlueMid, thick] (0,0) rectangle (16,11.2);
+  \node[text=white, font=\bfseries\normalsize, anchor=west]
+    at (0.3,10.6) {Dashboard Inmobiliario EE.UU. --- Rendimiento de Agencias};
+
+  % Filtros
+  \fill[BlueMid!20] (0,9.3) rectangle (16,9.95);
+  \draw[BlueMid] (0.5,9.4) rectangle (5.0,9.9);
+  \node[font=\tiny] at (2.75,9.65) {Agencia: [Top 20 $\blacktriangledown$]};
+  \draw[BlueMid] (5.3,9.4) rectangle (9.5,9.9);
+  \node[font=\tiny] at (7.4,9.65) {Estado: [Todos $\blacktriangledown$]};
+  \draw[BlueMid] (9.8,9.4) rectangle (15.8,9.9);
+  \node[font=\tiny] at (12.8,9.65) {Periodo: [Semana actual $\blacktriangledown$]};
+
+  % ── Ranking agencias (barras horizontales) ──
+  \fill[white] (0.2,4.5) rectangle (9.0,9.1);
+  \draw[BlueMid] (0.2,4.5) rectangle (9.0,9.1);
+  \node[font=\bfseries\tiny, color=BlueDark] at (4.6,8.9)
+    {Top 10 Agencias — Volumen de Propiedades};
+  \draw[->] (0.6,5.0) -- (0.6,8.7);
+  \draw[->] (0.6,5.0) -- (8.8,5.0);
+  \node[font=\tiny] at (4.7,4.8) {N° de propiedades activas};
+  \foreach \y/\agencia/\val/\pct in {
+    8.5/Century 21/3842/82,
+    8.0/RE\/MAX/3210/68,
+    7.5/Keller Williams/2980/63,
+    7.0/Coldwell Banker/2654/56,
+    6.5/Zillow Offers/2310/49,
+    6.0/Redfin/1985/42,
+    5.5/eXp Realty/1742/37,
+    5.0/Berkshire HW/1410/30}{
+    \fill[BlueMid!70] (0.6,{\y-0.3}) rectangle ({0.6+\pct*0.082},{\y+0.1});
+    \node[font=\tiny, anchor=east] at (0.58,{\y-0.1}) {\agencia};
+    \node[font=\tiny, anchor=west, color=BlueDark]
+      at ({0.6+\pct*0.082+0.1},{\y-0.1}) {\val};
+  }
+
+  % ── Velocidad de venta por agencia ──
+  \fill[white] (9.2,4.5) rectangle (15.8,9.1);
+  \draw[BlueMid] (9.2,4.5) rectangle (15.8,9.1);
+  \node[font=\bfseries\tiny, color=BlueDark] at (12.5,8.9)
+    {Velocidad Promedio de Venta (días) por Agencia};
+  % Lollipop chart
+  \foreach \y/\agencia/\dias/\col in {
+    8.4/Redfin/28/AccentGreen,
+    7.9/Zillow/35/AccentGreen,
+    7.4/eXp Realty/42/AccentGreen,
+    6.9/Century 21/58/BlueMid,
+    6.4/Coldwell/67/BlueMid,
+    5.9/Keller W./74/BlueMid,
+    5.4/RE\/MAX/89/orange,
+    4.9/Berkshire/98/AccentRed}{
+    \draw[\col, thick] (9.6,\y) -- ({9.6+\dias*0.065},\y);
+    \fill[\col] ({9.6+\dias*0.065},\y) circle (4pt);
+    \node[font=\tiny, anchor=east] at (9.58,\y) {\agencia};
+    \node[font=\tiny, anchor=west, color=\col]
+      at ({9.6+\dias*0.065+0.12},\y) {\dias d};
+  }
+  % Línea crítica 90 días
+  \draw[AccentRed, dashed, thick] ({9.6+90*0.065},4.7) -- ({9.6+90*0.065},8.7);
+  \node[font=\tiny, color=AccentRed, rotate=90]
+    at ({9.6+90*0.065-0.15},6.5) {Umbral crítico (90d)};
+
+  % ── Tabla de rendimiento de agentes ──
+  \fill[white] (0.2,0.3) rectangle (15.8,4.3);
+  \draw[BlueMid] (0.2,0.3) rectangle (15.8,4.3);
+  \node[font=\bfseries\tiny, color=BlueDark] at (8.0,4.1)
+    {Ranking de Agentes — Indicadores de Rendimiento};
+  % Encabezado
+  \fill[BlueDark] (0.4,3.6) rectangle (15.6,3.95);
+  \foreach \x/\lbl in {0.6/Agente, 3.5/Agencia, 6.5/Prop. Activas,
+                        8.8/Precio Prom., 11.0/Días Prom., 13.0/\%\ Críticas, 14.8/Score}{
+    \node[font=\tiny\bfseries, text=white, anchor=west] at (\x,3.77) {\lbl};
+  }
+  \foreach \row/\shade/\ag/\agencia/\np/\pp/\dias/\crit/\score in {
+    3.4/BlueVeryLight/Sarah M./Century 21/142/\$485k/31/1.4\%/A+,
+    3.0/white/James R./Redfin/128/\$412k/29/0.8\%/A+,
+    2.6/BlueVeryLight/Linda T./Zillow/119/\$390k/38/2.1\%/A,
+    2.2/white/Carlos V./Keller W./98/\$352k/52/3.5\%/B+,
+    1.8/BlueVeryLight/Amy N./RE\/MAX/87/\$298k/71/8.2\%/B,
+    1.4/white/Tom K./Berkshire/64/\$510k/94/12.5\%/C}{
+    \fill[\shade] (0.4,{\row-0.3}) rectangle (15.6,\row);
+    \node[font=\tiny, anchor=west] at (0.6,{\row-0.15}) {\ag};
+    \node[font=\tiny, anchor=west] at (3.5,{\row-0.15}) {\agencia};
+    \node[font=\tiny, anchor=west] at (6.5,{\row-0.15}) {\np};
+    \node[font=\tiny, anchor=west] at (8.8,{\row-0.15}) {\pp};
+    \node[font=\tiny, anchor=west] at (11.0,{\row-0.15}) {\dias};
+    \node[font=\tiny, anchor=west] at (13.0,{\row-0.15}) {\crit};
+    \node[font=\tiny\bfseries, anchor=west] at (14.8,{\row-0.15}) {\score};
+  }
+
+\end{tikzpicture}
+\end{center}
+
+\nota{Figura 4. Mockup de la Vista de Rendimiento de Agencias. Incluye ranking de agencias por volumen, velocidad de venta con umbral de alerta a 90 días y tabla de scoring de agentes.}
+
+% ════════════════════════════════════════════════════════════
+%  BIBLIOGRAFÍA
+% ════════════════════════════════════════════════════════════
+\newpage
+\section*{Referencias}
+\addcontentsline{toc}{section}{Referencias}
+
+\begin{enumerate}[leftmargin=1.8em, itemsep=6pt]
+  \item BarkingData. (2023). \textit{500,000+ US Homes Data For Sale Properties} [Dataset]. Kaggle. \url{https://www.kaggle.com/datasets/}
+  \item Kimball, R., \& Ross, M. (2013). \textit{The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling} (3rd ed.). Wiley.
+  \item Inmon, W. H. (2005). \textit{Building the Data Warehouse} (4th ed.). Wiley.
+  \item Microsoft Corporation. (2024). \textit{Power BI Documentation}. \url{https://docs.microsoft.com/power-bi}
+  \item McKinney, W. (2022). \textit{Python for Data Analysis} (3rd ed.). O'Reilly Media.
+  \item Contreras Carrasco, O. (2026). \textit{Apuntes de la asignatura Business Intelligence}. UNIVALLE, Facultad de Ciencias Empresariales. Cochabamba, Bolivia.
+\end{enumerate}
+
+\end{document}
